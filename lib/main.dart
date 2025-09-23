@@ -1,3 +1,4 @@
+import 'package:destini_flutter/components/button.dart';
 import 'package:destini_flutter/story_brain.dart';
 import 'package:flutter/material.dart';
 
@@ -49,20 +50,11 @@ class _StoryPageState extends State<StoryPage> {
               ),
               Expanded(
                 flex: 2,
-                child: FilledButton(
-                  style: ButtonStyle(
-                    backgroundColor: WidgetStateProperty.fromMap({
-                      WidgetState.pressed | WidgetState.hovered:
-                          Colors.red[800],
-                      WidgetState.any: Colors.red,
-                    }),
-                    foregroundColor: WidgetStateProperty.all(Colors.white),
-                  ),
-                  child: Text(
-                    brain.getChoice1(),
-                    style: TextStyle(fontSize: 20.0),
-                  ),
-                  onPressed: () {
+                child: Button(
+                  color: Colors.red,
+                  pressedColor: Colors.red[800],
+                  label: brain.getChoice1(),
+                  onPress: () {
                     nextStory(1);
                   },
                 ),
@@ -72,20 +64,11 @@ class _StoryPageState extends State<StoryPage> {
                 flex: 2,
                 child: Visibility(
                   visible: brain.choiceExists(),
-                  child: FilledButton(
-                    style: ButtonStyle(
-                      backgroundColor: WidgetStateProperty.fromMap({
-                        WidgetState.pressed | WidgetState.hovered:
-                            Colors.blue[800],
-                        WidgetState.any: Colors.blue,
-                      }),
-                      foregroundColor: WidgetStateProperty.all(Colors.white),
-                    ),
-                    child: Text(
-                      brain.getChoice2(),
-                      style: TextStyle(fontSize: 20.0),
-                    ),
-                    onPressed: () {
+                  child: Button(
+                    pressedColor: Colors.blue[800],
+                    color: Colors.blue,
+                    label: brain.getChoice2(),
+                    onPress: () {
                       nextStory(2);
                     },
                   ),
